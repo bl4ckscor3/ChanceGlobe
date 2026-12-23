@@ -21,14 +21,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class ChanceGlobe {
 	public static final String MODID = "chanceglobe";
 	private static Platform platform;
-	public static final RegisteredBlock<ChanceGlobeBlock> CHANCE_GLOBE = RegisteredBlock.create("chance_globe", ChanceGlobeBlock::new, () -> BlockBehaviour.Properties.of().strength(5.0F, 10.0F).lightLevel(state -> 3).sound(SoundType.WOOD));
+	public static final RegisteredBlock<ChanceGlobeBlock> CHANCE_GLOBE = RegisteredBlock.create("chance_globe", ChanceGlobeBlock::new, () -> BlockBehaviour.Properties.of().strength(5.0F, 10.0F).lightLevel(state -> 3).sound(BlockSoundSets.WOOD));
 	public static final Supplier<BlockEntityType<ChanceGlobeBlockEntity>> CHANCE_GLOBE_BLOCK_ENTITY = Suppliers.memoize(() -> platform.createBlockEntity(ChanceGlobeBlockEntity::new, CHANCE_GLOBE.get()));
 	public static final RegisteredItem<BlockItem> CHANCE_GLOBE_ITEM = RegisteredItem.blockItem(CHANCE_GLOBE, Item.Properties::new);
 	public static List<ItemStackTemplate> blocksAndItems = new ArrayList<>();

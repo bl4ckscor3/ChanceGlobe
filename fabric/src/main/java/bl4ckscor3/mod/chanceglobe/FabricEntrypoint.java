@@ -4,8 +4,9 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 import bl4ckscor3.mod.chanceglobe.lib.Platform;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -18,13 +19,12 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.fml.config.ModConfig;
 
 public class FabricEntrypoint implements ModInitializer, Platform {
 	@Override
 	public void onInitialize() {
 		ChanceGlobe.initialize(this);
-		ConfigRegistry.INSTANCE.register(ChanceGlobe.MODID, ModConfig.Type.COMMON, Configuration.CONFIG_SPEC);
+		ConfigRegistry.INSTANCE.register(ChanceGlobe.MODID, ModConfig.Type.LOCAL, Configuration.CONFIG_SPEC);
 		ModConfigEvents.reloading(ChanceGlobe.MODID).register(_ -> ChanceGlobe.generateItemStacks());
 		ServerLifecycleEvents.SERVER_STARTED.register(_ -> ChanceGlobe.generateItemStacks());
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> output.accept(ChanceGlobe.CHANCE_GLOBE_ITEM.get()));

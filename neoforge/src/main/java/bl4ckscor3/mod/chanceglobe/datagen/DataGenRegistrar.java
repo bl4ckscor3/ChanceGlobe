@@ -21,7 +21,7 @@ public class DataGenRegistrar {
 
 	@SubscribeEvent
 	public static void onGatherData(GatherDataEvent.Client event) {
-		event.createProvider(BlockTagGenerator::new);
+		event.addProvider(BlockTagGenerator::new);
 	}
 
 	@SubscribeEvent

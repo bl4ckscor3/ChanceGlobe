@@ -57,12 +57,12 @@ public class NeoEntrypoint implements Platform {
 	}
 
 	@Override
-	public <R, T extends R> void register(ResourceKey<? extends Registry<R>> registry, Supplier<T> entry, String path) {
-		@SuppressWarnings("unchecked")
+	@SuppressWarnings("unchecked")
+	public <R, T extends R> void register(ResourceKey<? extends Registry<R>> registryKey, Supplier<T> entry, String path) {
 		DeferredRegister<R> register = (DeferredRegister<R>) registers.computeIfAbsent(
-			registry,
+			registryKey,
 			_ -> {
-				DeferredRegister<R> r = DeferredRegister.create(registry, ChanceGlobe.MODID);
+				DeferredRegister<R> r = DeferredRegister.create(registryKey, ChanceGlobe.MODID);
 
 				r.register(modBus);
 				return r;
